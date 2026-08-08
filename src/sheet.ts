@@ -22,6 +22,7 @@ export const ANIMS: Record<string, Anim> = {
 interface CellAlign {
   cx: number; // horizontal offset of the body's center from the cell center
   bottomGap: number; // transparent px between the feet and the cell bottom
+  scale: number; // per-cell size correction so the body stays a constant size
 }
 
 export interface Sheet {
@@ -66,9 +67,10 @@ export function loadSheet(src: string, cols: number, rows: number): Promise<Shee
       // Measure each cell's opaque bounding box so frames can be drawn with
       // feet anchored to the ground and the body horizontally centered.
       const align: CellAlign[] = [];
+      const areas: number[] = [];
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          let minX = cell, maxX = -1, maxY = -1;
+          let minX = cell, maxX = -1, maxY = -1, area = 0;
           for (let y = 0; y < cell; y++) {
             for (let x = 0; x < cell; x++) {
               const gx = col * cell + x;
@@ -77,13 +79,33 @@ export function loadSheet(src: string, cols: number, rows: number): Promise<Shee
                 if (x < minX) minX = x;
                 if (x > maxX) maxX = x;
                 if (y > maxY) maxY = y;
+                area++;
               }
             }
           }
+          areas[row * cols + col] = area;
           align[row * cols + col] =
             maxX < 0
-              ? { cx: 0, bottomGap: 0 }
-              : { cx: (minX + maxX + 1) / 2 - cell / 2, bottomGap: cell - (maxY + 1) };
+              ? { cx: 0, bottomGap: 0, scale: 1 }
+              : {
+                  cx: (minX + maxX + 1) / 2 - cell / 2,
+                  bottomGap: cell - (maxY + 1),
+                  scale: 1,
+                };
+        }
+      }
+
+      // Cells are framed inconsistently (the walk row is drawn far more
+      // zoomed-in than idle), which makes the gremlin change size between
+      // poses. Opaque pixel area is a stable proxy for body size regardless
+      // of limb position, so scale each cell toward the sheet's median area.
+      const filled = areas.filter((a) => a > 0).sort((a, b) => a - b);
+      if (filled.length) {
+        const median = filled[Math.floor(filled.length / 2)];
+        for (let i = 0; i < align.length; i++) {
+          if (areas[i] > 0) {
+            align[i].scale = Math.min(1.25, Math.max(0.6, Math.sqrt(median / areas[i])));
+          }
         }
       }
 
@@ -106,10 +128,11 @@ export function drawPose(
     anim.row * sheet.cols + anim.start + (Math.floor(t * anim.fps) % anim.frames);
   const sx = (cellIdx % sheet.cols) * sheet.cell;
   const sy = Math.floor(cellIdx / sheet.cols) * sheet.cell;
-  const align = sheet.align[cellIdx] ?? { cx: 0, bottomGap: 0 };
+  const align = sheet.align[cellIdx] ?? { cx: 0, bottomGap: 0, scale: 1 };
 
   const size = target.width;
-  const scale = size / sheet.cell;
+  const drawSize = size * align.scale;
+  const scale = drawSize / sheet.cell;
   const ctx = target.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, size, size);
@@ -122,10 +145,10 @@ export function drawPose(
     sy,
     sheet.cell,
     sheet.cell,
-    -size / 2 - align.cx * scale,
-    -size + align.bottomGap * scale,
-    size,
-    size
+    -drawSize / 2 - align.cx * scale,
+    -drawSize + align.bottomGap * scale,
+    drawSize,
+    drawSize
   );
   ctx.restore();
 }

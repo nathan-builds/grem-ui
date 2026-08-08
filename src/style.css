@@ -1,0 +1,274 @@
+:root {
+  --bg: #14121f;
+  --bg2: #1c1930;
+  --panel: #211d38;
+  --text: #e8e4f4;
+  --muted: #a49cc4;
+  --green: #8db83a;
+  --green-bright: #a8d84b;
+  --yellow: #f4d03f;
+  --border: #37315c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #2c2650 0%, transparent 60%),
+    linear-gradient(var(--bg) 0%, var(--bg2) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: 400;
+}
+
+canvas {
+  image-rendering: pixelated;
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.hero {
+  text-align: center;
+  padding: 88px 0 96px;
+}
+
+#hero-grem {
+  width: 192px;
+  height: 192px;
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero h1 {
+  font-size: 56px;
+  margin: 24px 0 16px;
+  color: var(--green-bright);
+  text-shadow: 4px 4px 0 #0c0b14;
+  letter-spacing: 2px;
+}
+
+.tagline {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--yellow);
+  margin: 0 0 20px;
+}
+
+.sub {
+  max-width: 520px;
+  margin: 0 auto 36px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+.cta {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  text-decoration: none;
+  padding: 16px 24px;
+  border: 3px solid #0c0b14;
+  box-shadow: 4px 4px 0 #0c0b14;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  display: inline-block;
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #0c0b14;
+}
+
+.btn.primary {
+  background: var(--green);
+  color: #14200a;
+}
+
+.btn.primary:hover {
+  background: var(--green-bright);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.btn.ghost:hover {
+  border-color: var(--muted);
+}
+
+.btn.big {
+  font-size: 14px;
+  padding: 20px 32px;
+}
+
+.fineprint {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* --- Features ------------------------------------------------------------- */
+
+section {
+  padding: 56px 0;
+}
+
+section h2 {
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: center;
+  margin: 0 0 44px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 3px solid var(--border);
+  box-shadow: 6px 6px 0 #0c0b14;
+  padding: 28px 22px 24px;
+  text-align: center;
+}
+
+.card canvas {
+  width: 112px;
+  height: 112px;
+}
+
+.card h3 {
+  font-size: 13px;
+  color: var(--green-bright);
+  margin: 18px 0 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- How ------------------------------------------------------------------ */
+
+.how ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.how li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 17px;
+}
+
+.how li span {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: #14200a;
+  background: var(--yellow);
+  border: 3px solid #0c0b14;
+  box-shadow: 3px 3px 0 #0c0b14;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.how-note {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 32px;
+  font-size: 14px;
+}
+
+/* --- Download ------------------------------------------------------------- */
+
+.download {
+  text-align: center;
+  background: var(--panel);
+  border: 3px solid var(--border);
+  box-shadow: 8px 8px 0 #0c0b14;
+  padding: 56px 24px;
+  margin-top: 24px;
+}
+
+.download p {
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+footer {
+  text-align: center;
+  padding: 56px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .tagline {
+    font-size: 11px;
+  }
+
+  section h2 {
+    font-size: 16px;
+  }
+}

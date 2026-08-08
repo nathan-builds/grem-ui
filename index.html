@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>grem — a little gremlin for your desktop</title>
+    <meta
+      name="description"
+      content="grem is a tiny pixel-art gremlin that lives on your desktop. He wanders your monitors, naps, and reacts when you click him."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <canvas id="hero-grem" width="192" height="192" aria-hidden="true"></canvas>
+        <h1>grem</h1>
+        <p class="tagline">a little gremlin that lives on your desktop</p>
+        <p class="sub">
+          He wanders across all your monitors, idles, sits, naps, and gets
+          startled when you click him. Everything except the gremlin himself is
+          click-through, so he never gets in your way.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="/downloads/grem-macos.zip" download>
+            Download for macOS
+          </a>
+          <a class="btn primary" href="/downloads/grem-windows-setup.exe" download>
+            Download for Windows
+          </a>
+          <a class="btn ghost" href="#features">What does he do?</a>
+        </div>
+        <p class="fineprint">free &amp; open source · macOS &amp; Windows · v0.1.0</p>
+      </header>
+
+      <section id="features" class="features">
+        <h2>A coworker who does nothing</h2>
+        <div class="cards">
+          <div class="card">
+            <canvas class="pose" data-pose="walk" width="112" height="112"></canvas>
+            <h3>He roams</h3>
+            <p>
+              Walks, runs, and tumbles across every screen you own. Multiple
+              monitors are just more territory.
+            </p>
+          </div>
+          <div class="card">
+            <canvas class="pose" data-pose="sleep" width="112" height="112"></canvas>
+            <h3>He naps</h3>
+            <p>
+              Sits down, dozes off, and dreams little pixel dreams. Set a timer
+              and he'll alert you with confetti.
+            </p>
+          </div>
+          <div class="card">
+            <canvas class="pose" data-pose="surprised" width="112" height="112"></canvas>
+            <h3>He reacts</h3>
+            <p>
+              Click him and he jumps out of his skin. Pick him up and he
+              dangles helplessly until you drop him.
+            </p>
+          </div>
+          <div class="card">
+            <canvas class="pose" data-pose="idle" width="112" height="112"></canvas>
+            <h3>He chats</h3>
+            <p>
+              He has opinions. Bring your own AI subscription to have conversations with your gremlin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="how">
+        <h2>Zero fuss</h2>
+        <ol>
+          <li><span>1</span> Download and open</li>
+          <li><span>2</span> Open grem</li>
+          <li><span>3</span> That's it — he lives here now</li>
+        </ol>
+        <p class="how-note">
+          Quit any time from the gremlin icon in your menu bar. He won't take
+          it personally. (He will.)
+        </p>
+      </section>
+
+      <section class="download" id="download">
+        <h2>Adopt a gremlin</h2>
+        <p>He's small, he's green, and he's already judging your wallpaper.</p>
+        <div class="cta">
+          <a class="btn primary big" href="/downloads/grem-macos.zip" download>
+            Download for macOS
+          </a>
+          <a class="btn primary big" href="/downloads/grem-windows-setup.exe" download>
+            Download for Windows
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p>grem · MIT licensed</p>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
